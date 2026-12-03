@@ -9,7 +9,7 @@ export function furnitureCsv(items: Furniture[]): string {
     else groups.set(key, { item, quantity: 1 });
   }
   const cell = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
-  const rows = [["SKU", "Product", "Width (cm)", "Depth (cm)", "Height (cm)", "Quantity", "Unit price EUR", "Total EUR"]];
+  const rows: (string | number)[][] = [["SKU", "Product", "Width (cm)", "Depth (cm)", "Height (cm)", "Quantity", "Unit price EUR", "Total EUR"]];
   for (const { item, quantity } of groups.values()) {
     rows.push([item.sku, item.name, item.width / 10, item.depth / 10, item.height / 10, quantity, item.price.toFixed(2), (item.price * quantity).toFixed(2)]);
   }
