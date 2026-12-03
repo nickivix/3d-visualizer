@@ -19,7 +19,7 @@ test("touching furniture edges are not counted as collisions", () => {
 });
 
 test("room bounds account for rotated corners", () => {
-  const square = { cx: 75, cy: 75, width: 100, depth: 100, rotation: 45 };
+  const square = { cx: 50, cy: 50, width: 100, depth: 100, rotation: 45 };
   assert.equal(fitsRoom(square, 200, 200), false);
   assert.equal(fitsRoom({ ...square, cx: 100, cy: 100 }, 200, 200), true);
 });
